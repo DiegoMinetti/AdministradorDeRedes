@@ -1,0 +1,43 @@
+# Caddy reverse proxy + TLS for AdministradorDeRedes
+#
+# Two modes:
+#   1. Dev / LAN only: leave CADDY_DOMAIN empty in .env. Caddy serves plain
+#      HTTP on port 80.
+#   2. Production: set CADDY_DOMAIN=redes.tudominio.com. Caddy obtains a
+#      Let's Encrypt cert via DNS-01 (requires a custom image with the
+#      appropriate DNS plugin, e.g. caddy-dns-cloudflare). For Phase 0 we
+#      only ship plain HTTP — TLS configuration is added in the deployment
+#      phase (see docs/SERVER-HARDENING.md).
+
+:80 {
+	encode zstd gzip
+
+	# API routes — strip /api prefix when forwarding to the backend.
+	# The backend listens on port 3000 and serves /health, /ready, and
+	# (in later phases) /api/v1/* without the /api prefix.
+	@api path /api/*
+	handle @api {
+		uri strip_prefix /api
+		reverse_proxy backend:3000
+	}
+
+	# Health and readiness endpoints (no prefix)
+	reverse_proxy /health backend:3000
+	reverse_proxy /ready backend:3000
+
+	# Everything else → frontend SPA (nginx on port 80)
+	reverse_proxy frontend:80
+}
+
+# Optional: production block (commented; requires CADDY_DOMAIN + DNS plugin)
+# {$CADDY_DOMAIN} {
+# 	encode zstd gzip
+# 	@api path /api/*
+# 	handle @api {
+# 		uri strip_prefix /api
+# 		reverse_proxy backend:3000
+# 	}
+# 	reverse_proxy /health backend:3000
+# 	reverse_proxy /ready backend:3000
+# 	reverse_proxy frontend:80
+# }
