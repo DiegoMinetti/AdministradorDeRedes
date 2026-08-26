@@ -12,12 +12,9 @@
 :80 {
 	encode zstd gzip
 
-	# API routes — strip /api prefix when forwarding to the backend.
-	# The backend listens on port 3000 and serves /health, /ready, and
-	# (in later phases) /api/v1/* without the /api prefix.
+	# API routes — forward as-is. The backend owns the /api/v1 prefix.
 	@api path /api/*
 	handle @api {
-		uri strip_prefix /api
 		reverse_proxy backend:3000
 	}
 

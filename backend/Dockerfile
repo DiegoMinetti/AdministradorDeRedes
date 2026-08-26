@@ -22,6 +22,9 @@ COPY drizzle ./drizzle
 # Build
 RUN npm run build
 
+# Compile the seed explicitly so the runner doesn't need tsx
+RUN npx tsc -p tsconfig.build.json && cp dist/db/seed.js dist/db/seed.cjs 2>/dev/null || true
+
 # Prune dev deps
 RUN npm prune --omit=dev
 

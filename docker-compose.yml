@@ -63,6 +63,13 @@ services:
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
       REDIS_URL: redis://redis:6379
       CORS_ORIGINS: ${CORS_ORIGINS}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      COOKIE_SECRET: ${COOKIE_SECRET}
+      JWT_PRIVATE_KEY_PATH: /run/secrets/jwt_private.pem
+      JWT_PUBLIC_KEY_PATH: /run/secrets/jwt_public.pem
+    volumes:
+      - ./.jwt-keys/private.pem:/run/secrets/jwt_private.pem:ro
+      - ./.jwt-keys/public.pem:/run/secrets/jwt_public.pem:ro
     depends_on:
       postgres:
         condition: service_healthy
