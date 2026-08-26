@@ -1,0 +1,45 @@
+{
+  "app": {
+    "name": "Administrador de Redes",
+    "tagline": "Self-hosted social media management"
+  },
+  "common": {
+    "loading": "Cargando…",
+    "error": "Ocurrió un error",
+    "retry": "Reintentar",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "create": "Crear",
+    "search": "Buscar",
+    "language": "Idioma"
+  },
+  "nav": {
+    "home": "Inicio",
+    "accounts": "Cuentas",
+    "posts": "Publicaciones",
+    "comments": "Comentarios",
+    "insights": "Analítica",
+    "notifications": "Notificaciones",
+    "settings": "Configuración"
+  },
+  "home": {
+    "welcome": "Bienvenido",
+    "phase0_ready": "Fase 0 (Bootstrap) lista",
+    "phase0_description": "El frontend, backend, base de datos, cache, storage y proxy están funcionando. La autenticación, OAuth de Instagram y el resto de las features llegan en las próximas fases.",
+    "stack_running": "Servicios activos",
+    "backend_ok": "Backend respondiendo",
+    "backend_down": "Backend sin responder",
+    "db_ok": "Base de datos conectada",
+    "db_down": "Base de datos sin conexión",
+    "checking": "Verificando servicios…"
+  },
+  "auth": {
+    "login": "Iniciar sesión",
+    "logout": "Cerrar sesión",
+    "email": "Correo electrónico",
+    "password": "Contraseis",
+    "login_placeholder": "Login disponible en la Fase 1 (identidad local + 2FA obligatorio)"
+  }
+}

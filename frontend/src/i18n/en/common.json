@@ -1,0 +1,45 @@
+{
+  "app": {
+    "name": "Network Administrator",
+    "tagline": "Self-hosted social media management"
+  },
+  "common": {
+    "loading": "Loading…",
+    "error": "Something went wrong",
+    "retry": "Retry",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "search": "Search",
+    "language": "Language"
+  },
+  "nav": {
+    "home": "Home",
+    "accounts": "Accounts",
+    "posts": "Posts",
+    "comments": "Comments",
+    "insights": "Insights",
+    "notifications": "Notifications",
+    "settings": "Settings"
+  },
+  "home": {
+    "welcome": "Welcome",
+    "phase0_ready": "Phase 0 (Bootstrap) is up",
+    "phase0_description": "The frontend, backend, database, cache, storage and proxy are all running. Authentication, Instagram OAuth, and the rest of the features land in the next phases.",
+    "stack_running": "Services running",
+    "backend_ok": "Backend responding",
+    "backend_down": "Backend not responding",
+    "db_ok": "Database connected",
+    "db_down": "Database not connected",
+    "checking": "Checking services…"
+  },
+  "auth": {
+    "login": "Log in",
+    "logout": "Log out",
+    "email": "Email",
+    "password": "Password",
+    "login_placeholder": "Login available in Phase 1 (local identity + mandatory 2FA)"
+  }
+}
