@@ -72,10 +72,16 @@ function getRequestMeta(req: { ip: string; headers: Record<string, unknown> }) {
   };
 }
 
-function setRefreshCookie(reply: any, token: string) {
+function setRefreshCookie(req: any, reply: any, token: string) {
+  // Use the request protocol (which respects X-Forwarded-Proto from
+  // Caddy) instead of NODE_ENV. This way the cookie is marked Secure
+  // only when the request actually came over HTTPS — so dev over HTTP
+  // works, prod over HTTPS works, and you don't get the case where
+  // a proxied HTTPS request reaches a backend that thinks it's HTTP.
+  const isHttps = req.protocol === 'https' || req.headers['x-forwarded-proto'] === 'https';
   reply.setCookie(REFRESH_COOKIE, token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
+    secure: isHttps,
     sameSite: 'lax',
     path: '/api/v1/auth',
     maxAge: 30 * 24 * 60 * 60, // 30 days
@@ -100,7 +106,7 @@ export default async function authRoutes(app: FastifyInstance) {
         });
       }
       // No MFA — set cookie and return
-      setRefreshCookie(reply, result.refreshToken!);
+      setRefreshCookie(req, reply, result.refreshToken!);
       return reply.send({
         mfaRequired: false,
         accessToken: result.accessToken,
@@ -121,7 +127,7 @@ export default async function authRoutes(app: FastifyInstance) {
     const { ip, userAgent } = getRequestMeta(req);
     try {
       const result = await completeMfaLogin(body.mfaToken, body.code, ip, userAgent);
-      setRefreshCookie(reply, result.refreshToken!);
+      setRefreshCookie(req, reply, result.refreshToken!);
       return reply.send({
         accessToken: result.accessToken,
         expiresIn: result.expiresIn,
@@ -150,7 +156,7 @@ export default async function authRoutes(app: FastifyInstance) {
       clearRefreshCookie(reply);
       return reply.code(401).send({ error: 'invalid_refresh_token', message: 'Invalid or expired' });
     }
-    setRefreshCookie(reply, result.refreshToken);
+    setRefreshCookie(req, reply, result.refreshToken);
     return reply.send({
       accessToken: result.accessToken,
       expiresIn: result.expiresIn,
