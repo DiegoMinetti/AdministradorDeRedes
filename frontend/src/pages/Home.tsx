@@ -109,6 +109,9 @@ export function Home() {
           </div>
           <div className="flex gap-2">
             <Button variant="outline" asChild>
+              <Link to="/accounts">{t('nav.accounts')}</Link>
+            </Button>
+            <Button variant="ghost" asChild>
               <Link to="/profile">{t('common.edit')}</Link>
             </Button>
             <Button

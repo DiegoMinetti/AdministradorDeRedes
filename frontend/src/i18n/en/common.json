@@ -96,5 +96,33 @@
     "new_password": "New password",
     "new_password_help": "At least 12 characters",
     "regenerate_backup_codes": "Regenerate backup codes"
+  },
+  "accounts": {
+    "title": "Connected accounts",
+    "subtitle": "Link your Instagram accounts to manage them here",
+    "connect_instagram": "Connect Instagram account",
+    "connecting": "Connecting…",
+    "no_accounts": "No accounts connected yet",
+    "no_accounts_help": "Click the button above to link your first Instagram account",
+    "connected_at": "Connected on",
+    "expires_at": "Token expires on",
+    "expires_in_days": "expires in {days} days",
+    "expires_today": "expires today",
+    "expires_soon": "expires soon (less than 7 days)",
+    "disconnect": "Disconnect",
+    "refresh_token": "Refresh token",
+    "status_active": "Active",
+    "status_needs_reauth": "Needs reconnection",
+    "status_pending": "Pending",
+    "status_disabled": "Disabled",
+    "disconnect_confirm": "Disconnect this account? Tokens will be permanently deleted.",
+    "instagram_only": "Only Instagram for now. TikTok and X coming in later phases.",
+    "errors": {
+      "meta_not_configured": "Backend doesn't have the Meta App configured. Ask the admin to set META_APP_ID and META_APP_SECRET in .env",
+      "callback_denied": "You cancelled the authorization on Meta",
+      "callback_invalid": "Meta callback was invalid or expired. Try again",
+      "refresh_failed": "Could not refresh the token. Reconnect the account",
+      "load_failed": "Could not load accounts"
+    }
   }
 }
