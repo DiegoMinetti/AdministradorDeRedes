@@ -13,7 +13,14 @@
     "edit": "Editar",
     "create": "Crear",
     "search": "Buscar",
-    "language": "Idioma"
+    "language": "Idioma",
+    "yes": "Sí",
+    "no": "No",
+    "back": "Volver",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "continue": "Continuar",
+    "close": "Cerrar"
   },
   "nav": {
     "home": "Inicio",
@@ -22,10 +29,12 @@
     "comments": "Comentarios",
     "insights": "Analítica",
     "notifications": "Notificaciones",
-    "settings": "Configuración"
+    "settings": "Configuración",
+    "profile": "Perfil"
   },
   "home": {
     "welcome": "Bienvenido",
+    "signed_in_as": "Sesión iniciada como",
     "phase0_ready": "Fase 0 (Bootstrap) lista",
     "phase0_description": "El frontend, backend, base de datos, cache, storage y proxy están funcionando. La autenticación, OAuth de Instagram y el resto de las features llegan en las próximas fases.",
     "stack_running": "Servicios activos",
@@ -33,13 +42,59 @@
     "backend_down": "Backend sin responder",
     "db_ok": "Base de datos conectada",
     "db_down": "Base de datos sin conexión",
-    "checking": "Verificando servicios…"
+    "checking": "Verificando servicios…",
+    "logout": "Cerrar sesión",
+    "go_to_settings": "Ir a Configuración"
   },
   "auth": {
-    "login": "Iniciar sesión",
-    "logout": "Cerrar sesión",
+    "login_title": "Iniciar sesión",
+    "login_subtitle": "Ingresá tus credenciales para continuar",
     "email": "Correo electrónico",
-    "password": "Contraseis",
-    "login_placeholder": "Login disponible en la Fase 1 (identidad local + 2FA obligatorio)"
+    "password": "Contraseña",
+    "sign_in": "Ingresar",
+    "mfa_step_title": "Verificación en dos pasos",
+    "mfa_step_subtitle": "Ingresá el código de 6 dígitos de tu app autenticadora",
+    "mfa_code": "Código TOTP",
+    "mfa_use_backup_code": "Usar código de respaldo",
+    "mfa_backup_code": "Código de respaldo",
+    "verify": "Verificar",
+    "back_to_login": "Volver al login",
+    "enroll_title": "Configurar 2FA",
+    "enroll_subtitle": "Escaneá el QR con tu app autenticadora (Google Authenticator, Authy, 1Password, etc.) y confirmá con un código",
+    "enroll_step_1": "1. Escaneá el QR o ingresá la clave manualmente",
+    "enroll_step_2": "2. Ingresá el código de 6 dígitos que muestra la app",
+    "enroll_step_3": "3. Guardá los códigos de respaldo en un lugar seguro",
+    "manual_key": "Clave manual",
+    "qr_alt": "QR para app autenticadora",
+    "backup_codes_title": "Códigos de respaldo",
+    "backup_codes_subtitle": "Cada código se puede usar UNA sola vez si perdés acceso a tu app. Guardalos ahora.",
+    "backup_codes_saved": "Ya guardé mis códigos",
+    "i_saved_my_codes": "Ya guardé mis códigos en un lugar seguro",
+    "session_expired": "Tu sesión expiró. Volvé a iniciar sesión.",
+    "errors": {
+      "invalid_credentials": "Email o contraseña incorrectos",
+      "user_locked": "Cuenta bloqueada por demasiados intentos. Esperá 15 minutos.",
+      "invalid_totp": "Código incorrecto o expirado",
+      "invalid_backup_code": "Código de respaldo inválido o ya usado",
+      "user_disabled": "Cuenta deshabilitada",
+      "network": "No se pudo conectar al servidor",
+      "unknown": "Algo salió mal. Intentá de nuevo."
+    }
+  },
+  "profile": {
+    "title": "Perfil",
+    "email": "Email",
+    "name": "Nombre",
+    "status": "Estado",
+    "active": "Activo",
+    "mfa_status": "Verificación en dos pasos",
+    "mfa_enabled": "Activada",
+    "mfa_disabled": "Desactivada",
+    "permissions": "Permisos",
+    "change_password": "Cambiar contraseña",
+    "current_password": "Contraseña actual",
+    "new_password": "Nueva contraseña",
+    "new_password_help": "Mínimo 12 caracteres",
+    "regenerate_backup_codes": "Regenerar códigos de respaldo"
   }
 }

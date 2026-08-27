@@ -1,12 +1,15 @@
 import Fastify from 'fastify';
 import sensible from '@fastify/sensible';
+import cookie from '@fastify/cookie';
 import { config } from './config.js';
 import { logger } from './logger.js';
 import corsPlugin from './plugins/cors.js';
 import helmetPlugin from './plugins/helmet.js';
 import errorHandler from './plugins/errorHandler.js';
+import { requireAuth } from './plugins/auth.js';
 import healthRoutes from './routes/health.js';
 import readyRoutes from './routes/ready.js';
+import authRoutes from './routes/auth/index.js';
 import { pool } from './db/client.js';
 import { redis } from './db/redis.js';
 import { migrate } from 'drizzle-orm/node-postgres/migrator';
@@ -17,23 +20,39 @@ async function buildApp() {
     loggerInstance: logger,
     trustProxy: true,
     disableRequestLogging: false,
-    bodyLimit: 10 * 1024 * 1024, // 10 MB — protects against accidental huge payloads
+    bodyLimit: 10 * 1024 * 1024,
   });
 
-  // Plugins
+  // Plugins (global)
   await app.register(sensible);
   await app.register(corsPlugin);
   await app.register(helmetPlugin);
+  await app.register(cookie, { secret: config.COOKIE_SECRET });
   await app.register(errorHandler);
 
-  // Routes
+  // Public routes (no auth)
   await app.register(healthRoutes);
   await app.register(readyRoutes);
+
+  // API v1 — auth is scoped here, so /health and /ready stay public.
+  await app.register(
+    async (instance) => {
+      // Apply requireAuth within this scope only.
+      await instance.register(requireAuth);
+
+      // Auth routes. Routes inside are defined as `/auth/login`, etc.,
+      // so the final path is `/api/v1/auth/login`. Public auth endpoints
+      // (login, login/mfa, refresh, logout) opt out via inline
+      // `config.skipAuth: true` in the route file.
+      await instance.register(authRoutes);
+    },
+    { prefix: '/api/v1' },
+  );
 
   // Root
   app.get('/', async () => ({
     name: 'Administrador de Redes API',
-    version: '0.0.0',
+    version: '0.1.0',
     docs: '/api/v1',
   }));
 
@@ -43,10 +62,6 @@ async function buildApp() {
 async function main() {
   logger.info({ env: config.NODE_ENV, port: config.PORT }, 'Starting backend');
 
-  // Run migrations before binding to the port. Migrations are idempotent
-  // and fast, so doing them synchronously at boot is fine for a small
-  // self-hosted deployment. For larger setups, switch to a dedicated
-  // migration job.
   try {
     await migrate(db, { migrationsFolder: './drizzle' });
     logger.info('Migrations applied');

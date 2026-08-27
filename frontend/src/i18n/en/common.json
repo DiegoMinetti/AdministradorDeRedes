@@ -13,7 +13,14 @@
     "edit": "Edit",
     "create": "Create",
     "search": "Search",
-    "language": "Language"
+    "language": "Language",
+    "yes": "Yes",
+    "no": "No",
+    "back": "Back",
+    "copy": "Copy",
+    "copied": "Copied",
+    "continue": "Continue",
+    "close": "Close"
   },
   "nav": {
     "home": "Home",
@@ -22,10 +29,12 @@
     "comments": "Comments",
     "insights": "Insights",
     "notifications": "Notifications",
-    "settings": "Settings"
+    "settings": "Settings",
+    "profile": "Profile"
   },
   "home": {
     "welcome": "Welcome",
+    "signed_in_as": "Signed in as",
     "phase0_ready": "Phase 0 (Bootstrap) is up",
     "phase0_description": "The frontend, backend, database, cache, storage and proxy are all running. Authentication, Instagram OAuth, and the rest of the features land in the next phases.",
     "stack_running": "Services running",
@@ -33,13 +42,59 @@
     "backend_down": "Backend not responding",
     "db_ok": "Database connected",
     "db_down": "Database not connected",
-    "checking": "Checking services…"
+    "checking": "Checking services…",
+    "logout": "Log out",
+    "go_to_settings": "Go to Settings"
   },
   "auth": {
-    "login": "Log in",
-    "logout": "Log out",
+    "login_title": "Sign in",
+    "login_subtitle": "Enter your credentials to continue",
     "email": "Email",
     "password": "Password",
-    "login_placeholder": "Login available in Phase 1 (local identity + mandatory 2FA)"
+    "sign_in": "Sign in",
+    "mfa_step_title": "Two-factor verification",
+    "mfa_step_subtitle": "Enter the 6-digit code from your authenticator app",
+    "mfa_code": "TOTP code",
+    "mfa_use_backup_code": "Use a backup code",
+    "mfa_backup_code": "Backup code",
+    "verify": "Verify",
+    "back_to_login": "Back to login",
+    "enroll_title": "Set up 2FA",
+    "enroll_subtitle": "Scan the QR with your authenticator app (Google Authenticator, Authy, 1Password, etc.) and confirm with a code",
+    "enroll_step_1": "1. Scan the QR or enter the key manually",
+    "enroll_step_2": "2. Enter the 6-digit code your app shows",
+    "enroll_step_3": "3. Save the backup codes somewhere safe",
+    "manual_key": "Manual key",
+    "qr_alt": "Authenticator app QR",
+    "backup_codes_title": "Backup codes",
+    "backup_codes_subtitle": "Each code can be used ONCE if you lose access to your app. Save them now.",
+    "backup_codes_saved": "I saved my codes",
+    "i_saved_my_codes": "I saved my codes in a safe place",
+    "session_expired": "Your session expired. Please sign in again.",
+    "errors": {
+      "invalid_credentials": "Invalid email or password",
+      "user_locked": "Account locked due to too many attempts. Wait 15 minutes.",
+      "invalid_totp": "Incorrect or expired code",
+      "invalid_backup_code": "Invalid or already-used backup code",
+      "user_disabled": "Account is disabled",
+      "network": "Could not reach the server",
+      "unknown": "Something went wrong. Try again."
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "email": "Email",
+    "name": "Name",
+    "status": "Status",
+    "active": "Active",
+    "mfa_status": "Two-factor verification",
+    "mfa_enabled": "Enabled",
+    "mfa_disabled": "Disabled",
+    "permissions": "Permissions",
+    "change_password": "Change password",
+    "current_password": "Current password",
+    "new_password": "New password",
+    "new_password_help": "At least 12 characters",
+    "regenerate_backup_codes": "Regenerate backup codes"
   }
 }

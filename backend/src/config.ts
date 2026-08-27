@@ -18,8 +18,19 @@ const ConfigSchema = z.object({
   // CORS
   CORS_ORIGINS: z.string().default('http://localhost:5173'),
 
-  // Encryption (required in production, will be added in later phases)
-  ENCRYPTION_KEY: z.string().optional(),
+  // Cookies (used for refresh tokens)
+  COOKIE_SECRET: z.string().min(32).default('change-me-this-is-only-for-dev-not-secure'),
+
+  // Encryption (required in production)
+  ENCRYPTION_KEY: z.string().regex(/^[0-9a-fA-F]{64}$/, 'Must be 64 hex chars (32 bytes)'),
+
+  // JWT (RS256, PEM or base64url)
+  JWT_PRIVATE_KEY: z.string().optional(),
+  JWT_PUBLIC_KEY: z.string().optional(),
+
+  // JWT keys as file paths (preferred for production-style deployments)
+  JWT_PRIVATE_KEY_PATH: z.string().optional(),
+  JWT_PUBLIC_KEY_PATH: z.string().optional(),
 });
 
 export type Config = z.infer<typeof ConfigSchema>;
