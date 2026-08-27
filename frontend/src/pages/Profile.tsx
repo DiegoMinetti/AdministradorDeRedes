@@ -81,7 +81,7 @@ export function Profile() {
         <Card>
           <CardHeader>
             <CardTitle>{t('profile.permissions')}</CardTitle>
-            <CardDescription>{user?.permissions.length ?? 0} scopes</CardDescription>
+            <CardDescription>{Array.isArray(user?.permissions) ? user.permissions.length : 0} scopes</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="flex flex-wrap gap-2">

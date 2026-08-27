@@ -198,6 +198,94 @@ export const mfaPendingLogins = pgTable(
 );
 
 // =============================================================================
+// PHASE 2: CONNECTED ACCOUNTS (Instagram, future platforms)
+// =============================================================================
+
+export const connectedAccountStatusValues = [
+  'pending',     // OAuth started, awaiting callback
+  'active',      // Token valid, can call Meta
+  'needs_reauth', // Token expired or revoked, user must reconnect
+  'disabled',    // User disconnected
+] as const;
+export type ConnectedAccountStatus = (typeof connectedAccountStatusValues)[number];
+
+export const connectedAccounts = pgTable(
+  'connected_accounts',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    // Owner of this connection in our app. The user who clicked "Connect".
+    ownerUserId: uuid('owner_user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+
+    platform: text('platform').notNull(), // 'instagram' | 'tiktok' | 'x' | ...
+    externalAccountId: text('external_account_id').notNull(), // IG Business Account ID
+    handle: text('handle').notNull(), // @diego
+    displayName: text('display_name'),
+    avatarUrl: text('avatar_url'),
+
+    // Encrypted with AES-256-GCM (same ENCRYPTION_KEY)
+    accessTokenCiphertext: text('access_token_ciphertext').notNull(),
+    accessTokenIv: text('access_token_iv').notNull(),
+    accessTokenTag: text('access_token_tag').notNull(),
+    // For long-lived tokens, Meta returns a separate secret. Store if present.
+    // For 60-day tokens, this is null.
+    refreshTokenCiphertext: text('refresh_token_ciphertext'),
+    refreshTokenIv: text('refresh_token_iv'),
+    refreshTokenTag: text('refresh_token_tag'),
+
+    tokenType: text('token_type').notNull().default('long-lived'), // 'short-lived' | 'long-lived'
+    scopes: text('scopes').array().notNull().default(sql`'{}'::text[]`),
+
+    // When the token expires. For 60-day long-lived tokens, this is now+60d.
+    // For short-lived, ~1h.
+    tokenExpiresAt: timestamp('token_expires_at', { withTimezone: true }).notNull(),
+    // When we last successfully called Meta with this token.
+    lastSyncedAt: timestamp('last_synced_at', { withTimezone: true }),
+
+    status: text('status').notNull().default('active').$type<ConnectedAccountStatus>(),
+
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => ({
+    // A given (platform, external_account_id) can only be linked once.
+    // If a user disconnects, the row is removed; if a different user wants
+    // to link the same IG account later, they get a new row.
+    platformExternalIdx: uniqueIndex('connected_accounts_platform_external_idx').on(
+      table.platform,
+      table.externalAccountId,
+    ),
+    ownerIdx: index('connected_accounts_owner_idx').on(table.ownerUserId),
+  }),
+);
+
+// OAuth state tokens (CSRF protection during the OAuth flow). Short-lived,
+// single-use. The OAuth `state` param is a random string; we persist the
+// mapping to verify the callback and discard the entry.
+export const oauthStates = pgTable(
+  'oauth_states',
+  {
+    state: text('state').primaryKey(), // random 32-byte hex
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    platform: text('platform').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    consumedAt: timestamp('consumed_at', { withTimezone: true }),
+  },
+  (table) => ({
+    expiresIdx: index('oauth_states_expires_idx').on(table.expiresAt),
+  }),
+);
+
+export type ConnectedAccount = typeof connectedAccounts.$inferSelect;
+export type NewConnectedAccount = typeof connectedAccounts.$inferInsert;
+export type OAuthState = typeof oauthStates.$inferSelect;
+export type NewOAuthState = typeof oauthStates.$inferInsert;
+
+// =============================================================================
 // Type exports
 // =============================================================================
 

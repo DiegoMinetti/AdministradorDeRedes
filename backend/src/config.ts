@@ -31,6 +31,13 @@ const ConfigSchema = z.object({
   // JWT keys as file paths (preferred for production-style deployments)
   JWT_PRIVATE_KEY_PATH: z.string().optional(),
   JWT_PUBLIC_KEY_PATH: z.string().optional(),
+
+  // Meta / Instagram (Phase 2)
+  META_APP_ID: z.string().optional(),
+  META_APP_SECRET: z.string().optional(),
+  META_REDIRECT_URI: z.string().url().optional(),
+  META_OAUTH_SCOPES: z.string().default('instagram_business_basic,instagram_business_manage_media,instagram_business_manage_comments,instagram_business_manage_insights'),
+  META_GRAPH_VERSION: z.string().default('v22.0'),
 });
 
 export type Config = z.infer<typeof ConfigSchema>;

@@ -15,6 +15,13 @@
       "when": 1787768769887,
       "tag": "0001_even_sasquatch",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1787857086342,
+      "tag": "0002_tiresome_mercury",
+      "breakpoints": true
     }
   ]
 }

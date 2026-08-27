@@ -5,6 +5,7 @@ import { Home } from './pages/Home';
 import { Login } from './pages/Login';
 import { MfaEnroll } from './pages/MfaEnroll';
 import { Profile } from './pages/Profile';
+import { Accounts } from './pages/Accounts';
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/mfa/enroll" element={<AuthGuard><MfaEnroll /></AuthGuard>} />
           <Route path="/profile" element={<AuthGuard><Profile /></AuthGuard>} />
+          <Route path="/accounts" element={<AuthGuard><Accounts /></AuthGuard>} />
           <Route path="/" element={<AuthGuard><Home /></AuthGuard>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

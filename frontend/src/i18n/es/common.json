@@ -96,5 +96,33 @@
     "new_password": "Nueva contraseña",
     "new_password_help": "Mínimo 12 caracteres",
     "regenerate_backup_codes": "Regenerar códigos de respaldo"
+  },
+  "accounts": {
+    "title": "Cuentas conectadas",
+    "subtitle": "Vinculá tus cuentas de Instagram para administrarlas",
+    "connect_instagram": "Conectar cuenta de Instagram",
+    "connecting": "Conectando…",
+    "no_accounts": "No tenés cuentas conectadas todavía",
+    "no_accounts_help": "Hacé click en el botón de arriba para vincular tu primera cuenta de Instagram",
+    "connected_at": "Conectada el",
+    "expires_at": "Token expira el",
+    "expires_in_days": "expira en {days} días",
+    "expires_today": "expira hoy",
+    "expires_soon": "expira pronto (menos de 7 días)",
+    "disconnect": "Desconectar",
+    "refresh_token": "Refrescar token",
+    "status_active": "Activa",
+    "status_needs_reauth": "Necesita reconexión",
+    "status_pending": "Pendiente",
+    "status_disabled": "Deshabilitada",
+    "disconnect_confirm": "¿Desconectar esta cuenta? Los tokens se borran permanentemente.",
+    "instagram_only": "Por ahora solo Instagram. TikTok y X vienen en próximas fases.",
+    "errors": {
+      "meta_not_configured": "El backend no tiene configurada la Meta App. Pedile al admin que setee META_APP_ID y META_APP_SECRET en .env",
+      "callback_denied": "Cancelaste la autorización en Meta",
+      "callback_invalid": "El callback de Meta fue inválido o expiró. Probá de nuevo",
+      "refresh_failed": "No se pudo refrescar el token. Reconectá la cuenta",
+      "load_failed": "No se pudieron cargar las cuentas"
+    }
   }
 }

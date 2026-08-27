@@ -49,15 +49,17 @@ export interface PublicUser {
   displayName: string;
   mfaEnrolled: boolean;
   roles: string[];
+  permissions: string[];
 }
 
-function toPublicUser(row: typeof users.$inferSelect, roles: string[]): PublicUser {
+function toPublicUser(row: typeof users.$inferSelect, roles: string[], permissions: string[]): PublicUser {
   return {
     id: row.id,
     email: row.email,
     displayName: row.displayName,
     mfaEnrolled: row.mfaEnrolledAt !== null,
     roles,
+    permissions,
   };
 }
 
@@ -150,7 +152,7 @@ export async function login(
     accessToken,
     refreshToken,
     expiresIn: ACCESS_TOKEN_TTL,
-    user: toPublicUser(user, []),
+    user: toPublicUser(user, [], perms),
   };
 }
 
@@ -238,7 +240,7 @@ export async function completeMfaLogin(
     accessToken,
     refreshToken,
     expiresIn: ACCESS_TOKEN_TTL,
-    user: toPublicUser(user, []),
+    user: toPublicUser(user, [], perms),
   };
 }
 

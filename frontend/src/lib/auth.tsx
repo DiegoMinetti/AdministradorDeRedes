@@ -136,7 +136,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [loadMe, setSession, clearSession]);
 
   const hasPermission = useCallback(
-    (scope: string) => !!user?.permissions.includes(scope),
+    (scope: string) => Array.isArray(user?.permissions) && user.permissions.includes(scope),
     [user],
   );
 

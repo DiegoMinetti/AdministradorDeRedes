@@ -10,6 +10,8 @@ import { requireAuth } from './plugins/auth.js';
 import healthRoutes from './routes/health.js';
 import readyRoutes from './routes/ready.js';
 import authRoutes from './routes/auth/index.js';
+import oauthRoutes from './routes/oauth.js';
+import accountRoutes from './routes/accounts.js';
 import { pool } from './db/client.js';
 import { redis } from './db/redis.js';
 import { migrate } from 'drizzle-orm/node-postgres/migrator';
@@ -45,6 +47,10 @@ async function buildApp() {
       // (login, login/mfa, refresh, logout) opt out via inline
       // `config.skipAuth: true` in the route file.
       await instance.register(authRoutes);
+
+      // Phase 2: OAuth (Instagram + future platforms) and account CRUD.
+      await instance.register(oauthRoutes, { prefix: '/oauth' });
+      await instance.register(accountRoutes, { prefix: '/accounts' });
     },
     { prefix: '/api/v1' },
   );
