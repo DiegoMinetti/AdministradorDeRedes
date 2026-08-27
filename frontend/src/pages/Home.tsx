@@ -104,7 +104,7 @@ export function Home() {
           <div className="text-sm">
             <p className="font-medium">{t('nav.profile')}</p>
             <p className="text-xs text-muted-foreground">
-              {user?.permissions?.length ?? 0} {t('profile.permissions').toLowerCase()}
+              {Array.isArray(user?.permissions) ? user.permissions.length : 0} {t('profile.permissions').toLowerCase()}
             </p>
           </div>
           <div className="flex gap-2">
